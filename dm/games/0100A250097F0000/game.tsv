@@ -39,11 +39,6 @@ sys_resource	0x0
 mem_fileback	off
 pool_giveback	async
 
-# ---- Textures ----
-# Unreal Engine 4 fills CPU-uncached texture pools and never flushes (OCTOPATH TRAVELER, FINAL FANTASY TACTICS)
-tex_flush_upload	on
-tex_dirty_upload	on
-
 # ---- Shader split ----
 # Unreal Engine 4 with legacy version 4 paks keeps every shader inline in the cooked packages (shader_split.py ue_legacy_jobs), as OCTOPATH TRAVELER
 shader_groups	GlobalShaderCache=global #Engine/=engine #RED/=game
