@@ -1,6 +1,6 @@
 // DRAGON BALL FighterZ (0100A250097F0000, main 1.33): the game renders at the picture's shape (Game settings › Aspect ratio: 21:9, 4:3, 10:9, 1:1 or Screen shape).
 // Unreal Engine 4.19 sizes its window, its render targets, its cameras' aspect and its UI's anchors from GSystemResolution, which the r.SetRes sink sets
-// (patches.py OBS_DBFZ_RES at main+0x1e63a34, right after the sink parsed "<w>x<h>"). The callback makes the width the shape times the height, rounded to a multiple
+// (patches.tsv OBS_DBFZ_RES at main+0x1e63a34, right after the sink parsed "<w>x<h>"). The callback makes the width the shape times the height, rounded to a multiple
 // of 8 (docked: 1920x1440 at 4:3, 2520x1080 at 21:9). The cameras (OBS_DBFZ_RES | 1 << 8, view_constrain): no letterbox; taller keeps the horizontal reach and sees
 // more above and below, wider keeps the 16:9 height of view and sees more of the stage at the sides (its walls are the game's own). The UI: its layout comes from the
 // game's own widgets, re-anchored by the pack step (dm/tools/ue_ui_aspect.py, a RomFS overlay); the vertex hook below scales full-screen 16:9 pictures to cover the window.

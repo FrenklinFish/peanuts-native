@@ -45,7 +45,7 @@ From Banana Native (PR #651 there): update 1.33 played from a dump folder on a R
 
 ### Picture shapes
 
-Game settings › Aspect ratio offers 21:9, 4:3, 10:9, 1:1 and Screen shape (`aspect` rows; [Aspect ratio without a variant](../README.md#aspect-ratio-without-a-variant)). The game renders at the chosen shape itself; nothing is stretched. `dm/host/android/dbfz_aspect.c`, [`patches.py`](patches.py), two observation gates on main 1.33:
+Game settings › Aspect ratio offers 21:9, 4:3, 10:9, 1:1 and Screen shape (`aspect` rows; [Aspect ratio without a variant](../README.md#aspect-ratio-without-a-variant)). The game renders at the chosen shape itself; nothing is stretched. `dm/host/android/dbfz_aspect.c`, [`patches.tsv`](patches.tsv), two observation gates on main 1.33:
 
 - **Window** (`OBS_DBFZ_RES` at main+0x1e63a34, right after Unreal's `r.SetRes` sink parsed `<w>x<h>`): the width becomes the shape times the height. Docked at a taller shape the height is 1440 (1920x1440 at 4:3, downsampled to the screen, GPU 7-8 ms; `DM_DBFZ_HEIGHT=1080` keeps the game's); wider keeps 1080 (2520x1080 at 21:9, GPU about 7.3 ms). The render targets and the UMG anchors follow.
 - **Cameras** (`OBS_DBFZ_RES | 1 << 8` at main+0x18c87e0, in `FMinimalViewInfo::CalculateProjectionMatrixGivenView` before it reads `bConstrainAspectRatio`): the letterbox is turned off.

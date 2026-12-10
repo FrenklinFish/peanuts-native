@@ -283,13 +283,13 @@ Every patch bound tighter than it could be: the open gaps, then the blocked, kep
 
 ### DRAGON BALL FighterZ
 
-[DRAGON BALL FighterZ](../../dm/games/0100A250097F0000/README.md), `0100A250097F0000`, [patches.py](../../dm/games/0100A250097F0000/patches.py).
+[DRAGON BALL FighterZ](../../dm/games/0100A250097F0000/README.md), `0100A250097F0000`, [patches.tsv](../../dm/games/0100A250097F0000/patches.tsv).
 
 - **`build` → `engine`**, rendering, gap, judgement: r.SetRes sink: the window's width follows the picture's shape. Unreal Engine 4's FSystemResolution sink; a function match could find it in other Unreal Engine 4 games
 - **`build` → `engine`**, rendering, gap, judgement: camera projection: no letterbox at the picture's shape. Unreal Engine 4's FMinimalViewInfo::CalculateProjectionMatrixGivenView; a function match could find it in other Unreal Engine 4 games
 - **`build` → `engine`**, rendering, blocked: one build on hand; the sink and CalculateProjectionMatrixGivenView are plain Unreal Engine 4 code a function fingerprint could find in other Unreal Engine 4 games, judgement: DRAGON BALL FighterZ window, camera and UI picture-shape callback in main 1.33. The callback writes the width r.SetRes's sink just parsed and the view info's aspect fields at fixed offsets, and its two gates sit at fixed addresses of this build; the UI part keys on Slate's vertex shaders, not on the build
 
-- **1.33 `main`** `39adb546…` ([patches.py:7](../../dm/games/0100A250097F0000/patches.py#L7))
+- **1.33 `main`** `39adb546…` ([patches.tsv:10](../../dm/games/0100A250097F0000/patches.tsv#L10))
   - gate 37 at `+0x1e63a34`: r.SetRes parsed (ldr w9,[sp,#4]); x29 the frame (width at x29-0x24, height at x29-0x28)
   - gate 293 at `+0x18c87e0`: camera projection: bConstrainAspectRatio about to be read (ldrb w8,[x20,#0x2c]); x20 the view info, x1 the aspect axis constraint
   - host [dbfz_aspect.c:18](../../dm/host/android/dbfz_aspect.c#L18): build check
